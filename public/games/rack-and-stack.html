@@ -92,7 +92,7 @@ button:disabled { opacity: .3; cursor: default; }
   background-size: 100% calc(100% / 18);
 }
 .cabinet::before { left: 3px; } .cabinet::after { right: 3px; }
-canvas#board { display: block; height: min(calc(100vh - 96px), 900px); width: auto; aspect-ratio: 10 / 18; max-width: 100%; background: #0b0e12; border-radius: 3px; touch-action: none; }
+canvas#board { display: block; height: min(calc(100vh - 96px), 900px); width: auto; aspect-ratio: 10 / 18; max-width: 100%; background: #0b0e12; border-radius: 3px; touch-action: none; image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; }
 .panel { background: var(--cab); border: 1px solid var(--rail); border-radius: 6px; padding: 2px; position: relative; width: 74px; }
 .panel .label { position: absolute; top: 1px; left: 4px; font-size: 8px; z-index: 1; }
 .label { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

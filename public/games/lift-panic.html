@@ -64,7 +64,7 @@ body {
   width: 100%; max-width: var(--gw, 560px); padding: 8px; border-radius: 10px; box-sizing: border-box;
   background: repeating-linear-gradient(-45deg, var(--safety) 0 14px, #111 14px 28px);
 }
-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 4px; background: #0d0f12; touch-action: none; cursor: pointer; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 4px; background: #0d0f12; touch-action: none; cursor: pointer; image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; }
 .bar { width: 100%; max-width: var(--gw, 560px); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
 .bar b { color: var(--fg); font-weight: 700; }
 .keys { display: flex; flex-wrap: wrap; gap: 6px 14px; }

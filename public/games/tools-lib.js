@@ -12,25 +12,62 @@
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); };
   const poly = (c, pts) => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
   const circ = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); };
-  const ink = (c, w = .07, a = .6) => { c.strokeStyle = `rgba(12,14,16,${a})`; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); };
-  // Fill the current path with a body color lit from the top-left, then outline it.
+  const ink = (c, w = .085, a = .95) => { c.strokeStyle = `rgba(10,12,16,${a})`; c.lineWidth = w; c.lineJoin = 'miter'; c.stroke(); };
+
+  // Fill the current path with an authentic 8-bit / 16-bit stepped cel-shading palette
   function body(c, col, x0, y0, x1, y1, out = true) {
     const g = c.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, lt(col, .38)); g.addColorStop(.35, col); g.addColorStop(1, dk(col, .38));
+    g.addColorStop(0, lt(col, .45));
+    g.addColorStop(.24, lt(col, .45));
+    g.addColorStop(.25, col);
+    g.addColorStop(.68, col);
+    g.addColorStop(.69, dk(col, .42));
+    g.addColorStop(1, dk(col, .42));
     c.fillStyle = g; c.fill(); if (out) ink(c);
   }
-  // Polished steel: banded highlights along the cross-axis.
+
+  // Polished 8-bit forged chrome steel: crisp stepped metallic bands
   function steel(c, x0, y0, x1, y1, out = true) {
     const g = c.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, '#7d8792'); g.addColorStop(.18, '#f4f6f8'); g.addColorStop(.4, '#b7bfc8'); g.addColorStop(.62, '#e3e7eb'); g.addColorStop(1, '#6d7680');
+    g.addColorStop(0, '#5a6470');
+    g.addColorStop(.14, '#5a6470');
+    g.addColorStop(.15, '#ffffff');
+    g.addColorStop(.36, '#ffffff');
+    g.addColorStop(.37, '#9ea9b6');
+    g.addColorStop(.64, '#9ea9b6');
+    g.addColorStop(.65, '#e5eaef');
+    g.addColorStop(.82, '#e5eaef');
+    g.addColorStop(.83, '#444c56');
+    g.addColorStop(1, '#444c56');
     c.fillStyle = g; c.fill(); if (out) ink(c);
   }
-  function blackRubber(c, x0, y0, x1, y1) { body(c, '#2b2e33', x0, y0, x1, y1); }
-  // A soft highlight stripe along a shape, for a molded look.
-  function shine(c, x, y, w, h, a = .35) { rr(c, x, y, w, h, Math.min(w, h) / 2); c.fillStyle = `rgba(255,255,255,${a})`; c.fill(); }
-  // Ribbed grip across a vertical handle.
-  function ribs(c, x, y, w, h, n, col = 'rgba(0,0,0,.28)') { c.fillStyle = col; const step = h / n; for (let i = 0; i < n; i++) { rr(c, x + w * .12, y + i * step + step * .3, w * .76, step * .32, step * .16); c.fill(); } }
-  function screwHead(c, x, y, r) { circ(c, x, y, r); steel(c, x - r, y - r, x + r, y + r); c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = r * .25; c.beginPath(); c.moveTo(x - r * .6, y); c.lineTo(x + r * .6, y); c.moveTo(x, y - r * .6); c.lineTo(x, y + r * .6); c.stroke(); }
+
+  function blackRubber(c, x0, y0, x1, y1) { body(c, '#22252a', x0, y0, x1, y1); }
+
+  // A crisp 8-bit pixel specular glint along a shape
+  function shine(c, x, y, w, h, a = .45) {
+    rr(c, x, y, w, h, Math.min(w, h) / 3);
+    c.fillStyle = `rgba(255,255,255,${a})`;
+    c.fill();
+  }
+
+  // Ribbed grip across a vertical handle with distinct 8-bit light/shadow ridges
+  function ribs(c, x, y, w, h, n, col = 'rgba(0,0,0,.45)') {
+    const step = h / n;
+    for (let i = 0; i < n; i++) {
+      c.fillStyle = 'rgba(255,255,255,.22)';
+      c.fillRect(x + w * .12, y + i * step + step * .15, w * .76, step * .22);
+      c.fillStyle = col;
+      c.fillRect(x + w * .12, y + i * step + step * .37, w * .76, step * .32);
+    }
+  }
+
+  function screwHead(c, x, y, r) {
+    circ(c, x, y, r); steel(c, x - r, y - r, x + r, y + r);
+    c.fillStyle = '#0f1115';
+    c.fillRect(x - r * .65, y - r * .18, r * 1.3, r * .36);
+    c.fillRect(x - r * .18, y - r * .65, r * .36, r * 1.3);
+  }
   // Printed text: drawn at its spot on the tool, but never mirrored and never upside down,
   // whatever way the tool has been turned or flipped.
   function text(c, s, x, y, size, col, weight = 800, family = '"Arial Narrow", Arial, sans-serif', angle = 0) {
